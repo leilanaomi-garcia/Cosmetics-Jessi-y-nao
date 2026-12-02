@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cosmetics Jessi y Nao</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3e8ff; margin: 0; padding: 20px; color: #333; }
+        header { display: flex; justify-content: space-between; align-items: center; background: #c084fc; color: white; padding: 15px 30px; border-radius: 10px; flex-wrap: wrap; gap: 10px; box-shadow: 0 4px 6px rgba(192, 132, 252, 0.25); }
+        .nav-links { display: flex; gap: 10px; }
+        header a { background: white; color: #9333ea; padding: 8px 15px; text-decoration: none; border-radius: 20px; font-weight: bold; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; }
+        .card { background: white; border-radius: 10px; padding: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.08); text-align: center; border-top: 4px solid #c084fc; }
+        
+        .galeria { display: flex; overflow-x: auto; gap: 8px; scroll-snap-type: x mandatory; border-radius: 8px; padding-bottom: 5px; }
+        .galeria img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; flex-shrink: 0; scroll-snap-align: center; }
+        .nota-fotos { font-size: 0.75rem; color: #9333ea; margin: 4px 0 8px; }
+
+        .precio { color: #9333ea; font-size: 1.2rem; font-weight: bold; }
+        .stock { color: #555; font-size: 0.9rem; margin-bottom: 10px; }
+        .btn-agregar { background: #a855f7; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: bold; }
+        .btn-agregar:hover { background: #9333ea; }
+        .btn-agregar:disabled { background: #adb5bd; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✨ Cosmetics Jessi y Nao</h1>
+        <div class="nav-links">
+            <a href="/agregar">➕ Agregar Producto</a>
+            <a href="/carrito">🛒 Carrito ({{ cantidad_carrito }})</a>
+        </div>
+    </header>
+
+    <main class="grid">
+        {% for prod in productos %}
+        {% set lista_imgs = prod.imagenes.split(',') %}
+        <div class="card">
+            <div class="galeria">
+                {% for img in lista_imgs %}
+                    <img src="{{ url_for('static', filename='uploads/' + img) }}" alt="{{ prod.nombre }}">
+                {% endfor %}
+            </div>
+            {% if lista_imgs|length > 1 %}
+                <div class="nota-fotos">↔️ Desliza para ver las {{ lista_imgs|length }} fotos</div>
+            {% endif %}
+
+            <h3>{{ prod.nombre }}</h3>
+            <p>{{ prod.descripcion }}</p>
+            <p class="precio">${{ "%.2f"|format(prod.precio) }}</p>
+            <p class="stock">📦 Quedan <strong>{{ prod.stock }}</strong> piezas disponibles</p>
+            
+            <form action="/agregar_carrito/{{ prod.id }}" method="POST">
+                {% if prod.stock > 0 %}
+                    <button type="submit" class="btn-agregar">🛒 Meter al carrito</button>
+                {% else %}
+                    <button type="submit" class="btn-agregar" disabled>Agotado</button>
+                {% endif %}
+            </form>
+        </div>
+        {% endfor %}
+    </main>
+</body>
+</html>

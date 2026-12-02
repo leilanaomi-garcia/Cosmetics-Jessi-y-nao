@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito - Cosmetics Jessi y Nao</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f3e8ff; padding: 20px; color: #333; }
+        .contenedor { max-width: 600px; margin: 0 auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-top: 4px solid #c084fc; }
+        h2 { color: #9333ea; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { padding: 10px; border-bottom: 1px solid #f3e8ff; text-align: left; }
+        .total { font-size: 1.3rem; font-weight: bold; text-align: right; color: #9333ea; margin-bottom: 20px; }
+        input, textarea { width: 100%; padding: 10px; margin: 8px 0 15px; border: 1px solid #e9d5ff; border-radius: 5px; box-sizing: border-box; }
+        .btn-comprar { background: #9333ea; color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+        .btn-comprar:hover { background: #7e22ce; }
+        .enlaces { display: flex; justify-content: space-between; margin-top: 15px; }
+        .enlaces a { color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h2>🛒 Cosmetics Jessi y Nao - Carrito</h2>
+
+        {% if carrito %}
+            <table>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                </tr>
+                {% for item in carrito %}
+                <tr>
+                    <td>{{ item.nombre }}</td>
+                    <td>{{ item.cantidad }}</td>
+                    <td>${{ "%.2f"|format(item.precio * item.cantidad) }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <div class="total">Total a pagar: ${{ "%.2f"|format(total) }}</div>
+
+            <form action="/finalizar_compra" method="POST">
+                <h3>Datos de envío</h3>
+                <label>Nombre completo de quien compra:</label>
+                <input type="text" name="cliente_nombre" placeholder="Ej. Sofía Martínez" required>
+
+                <label>Dirección de entrega:</label>
+                <textarea name="cliente_direccion" rows="3" placeholder="Calle, número, colonia y ciudad..." required></textarea>
+
+                <button type="submit" class="btn-comprar">Confirmar y Comprar</button>
+            </form>
+
+            <div class="enlaces">
+                <a href="/">← Seguir comprando</a>
+                <a href="/vaciar_carrito" style="color: #9333ea;">Vaciar carrito</a>
+            </div>
+        {% else %}
+            <p>Tu carrito está vacío.</p>
+            <a href="/" style="color: #9333ea; font-weight: bold;">← Volver a la tienda</a>
+        {% endif %}
+    </div>
+</body>
+</html>
