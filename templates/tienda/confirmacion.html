@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedido Confirmado - Cosmetics Jessi y Nao</title>
+    <style>
+        body { 
+            background-color: #f3e8ff; 
+            font-family: Arial, sans-serif; 
+            color: #4b2e83; 
+            margin: 0; 
+            padding: 40px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+        .ticket { 
+            background: white; 
+            border: 2px solid #c084fc; 
+            border-radius: 12px; 
+            padding: 30px; 
+            max-width: 500px; 
+            width: 100%; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        h2 { 
+            color: #9333ea; 
+            margin-top: 0; 
+        }
+        .detalle { 
+            text-align: left; 
+            margin: 20px 0; 
+            border-top: 1px solid #e9d5ff; 
+            border-bottom: 1px solid #e9d5ff; 
+            padding: 15px 0; 
+        }
+        .detalle p { 
+            margin: 8px 0; 
+        }
+        .btn-volver { 
+            background-color: #9333ea; 
+            color: white; 
+            padding: 10px 20px; 
+            text-decoration: none; 
+            display: inline-block; 
+            border-radius: 5px; 
+            font-weight: bold; 
+            margin-top: 15px; 
+        }
+        .btn-volver:hover { 
+            background-color: #7e22ce; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ticket">
+        <h2>¡Pedido Confirmado! 🎉</h2>
+        <p>Gracias por comprar en <strong>Cosmetics Jessi y Nao</strong>, {{ orden.nombre_cliente }}.</p>
+
+        <div class="detalle">
+            <p><strong>Número de pedido:</strong> #{{ orden.id }}</p>
+            <p><strong>Dirección de envío:</strong> {{ orden.direccion }}</p>
+            <p><strong>Teléfono:</strong> {{ orden.telefono }}</p>
+            <p><strong>Total pagado:</strong> ${{ orden.total }}</p>
+        </div>
+
+        <a href="{% url 'index' %}" class="btn-volver">Volver a la tienda</a>
+    </div>
+
+</body>
+</html>
